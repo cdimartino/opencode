@@ -6,6 +6,12 @@ on:
 
 jobs:
   check-standards:
+    if: >-
+      github.repository != 'cdimartino/opencode' ||
+      (github.actor == github.repository_owner &&
+       github.triggering_actor == github.repository_owner &&
+       github.event.pull_request.user.login == github.repository_owner &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -162,6 +168,12 @@ jobs:
             console.log('PR meets all standards');
 
   check-compliance:
+    if: >-
+      github.repository != 'cdimartino/opencode' ||
+      (github.actor == github.repository_owner &&
+       github.triggering_actor == github.repository_owner &&
+       github.event.pull_request.user.login == github.repository_owner &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: read
